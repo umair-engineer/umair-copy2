@@ -4,10 +4,10 @@ import Loyout from './Components/Loyout.jsx'
 import Product from './pages/Product.jsx'
 import Category from './pages/Category.jsx'
 import SignUp from './pages/SignUp.jsx'
-import Login from './pages/Login.jsx'
 import ProtectedRoutes from './Components/ProtectedRoutes.jsx'
 import PublicRoutes from './Components/PublicRoutes.jsx'
 import User from './pages/User.jsx'
+import Login from './pages/Login.jsx'
 
 const App = () => {
   return (
