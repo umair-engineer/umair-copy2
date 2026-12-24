@@ -1,56 +1,21 @@
 import express from 'express'
-import Product from '../model/Product.js'
 import checktoken from '../meddlewares/checkToken.js' 
+import Product from '../model/Product.js'
+import { createProducts, deleteProduct, getProducts, updateProducts } from '../controllers/Products.controllers.js'
 
 const router = express.Router()
 
 
-router.post('/onlyproducts',checktoken, async (req, res) => {
-    try {
-        console.log("Data received:", req.body)
-
-        const { name, size, price, category } = req.body
-
-        const newProduct = await Product.create({
-            name,
-            size,
-            price: Number(price),
-            categoryId: category
-        })
-
-        return res.status(201).json({
-            msg: "Product created successfully",
-            data: newProduct
-        })
-
-    } catch (error) {
-        console.log("Product Error:", error.message)
-
-        return res.status(500).json({
-            error: error.message
-        })
-    }
-})
+router.post('/',checktoken, createProducts)
 
 
-router.post('/updateProducts',checktoken, async (req, res) => {
-    const { name, size, price, category, _id } = req.body
-    await Product.findByIdAndUpdate(_id, { name, size, price, categoryId: category })
-    return res.json({ msg: 'Product is Updated.' })
-})
+router.post('/',checktoken, updateProducts)
 
-router.post('/deleteProduct',checktoken, async (req, res) => {
-    const { id } = req.body
-    await Product.findByIdAndDelete(id)
-    return res.json({ msg: 'Product is Deleted.' })
-})
+router.post('/',checktoken, deleteProduct)
 
 
-router.get('/products',checktoken, async (req, res) => {
+router.get('/',checktoken, getProducts)
 
-    const products = await Product.find().populate('categoryId')
-    return res.json(products)
-})
 
 router.get('/product', checktoken, async (req, res) => {
     console.log(req.user, 'from get products');

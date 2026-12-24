@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react'
-import api from '../api/api'
+import api from '../api/api.js'
 
 const User = () => {
 
@@ -28,7 +28,7 @@ const User = () => {
             await api.post("/updataUser", {name,_id: updata._id, email, password})
         
         }else {
-            await api.post("/users", { name, email, password })
+            await api.post("/createUsers", { name, email, password })
         }
         resetForm()
         getUsers()

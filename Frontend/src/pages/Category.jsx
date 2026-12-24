@@ -8,7 +8,7 @@ function Categories() {
   const [update, setUpdate] = useState('')
 
   const getCategories = async () => {
-    const { data } = await api.get('/categories')
+    const { data } = await api.get('/getCategories')
     setCategories(data)
   }
 
@@ -16,7 +16,7 @@ const handleSubmit = async () => {
   if (update) {
     await api.post('/updateCategory', { name, _id: update._id })
   } else {
-    await api.post('/categories', { name })
+    await api.post('/createCategories', { name })
   }
   setName("")
   setUpdate("")

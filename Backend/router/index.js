@@ -2,7 +2,7 @@ import express from "express"
 
 import productRoutes from "./Prodcutroutes.js"
 import categoryRoutes from "./Categoryroutes.js"
-import authRoutes from "./Categoryroutes.js"
+import authRoutes from "./authRoutes.js"
 import userRoutes from './UserRoutes.js'
 import LogoutRoutes from "./LogoutRoute.js"
 

@@ -13,12 +13,12 @@ const Product = () => {
   const [updata, setUpdata] = useState(null)
 
   const getProductApi = async () => {
-    const { data } = await api.get("/products",{withCredentials:true})
+    const { data } = await api.get("/getProducts")
     setProductData(data)
   }
 
   const getCategoriesFromBackend = async () => {
-    const { data } = await api.get("/categories",{withCredentials:true})
+    const { data } = await api.get("/categories")
     setCategories(data)
   }
 
@@ -30,7 +30,7 @@ const Product = () => {
       if (updata) {
         await api.post("/updateProducts", {name,price,category,size, _id: updata._id})
       } else {
-        await api.post("/onlyproducts", {name,price,category,size})
+        await api.post("/createProducts", {name,price,category,size})
       }
 
       alert("Product saved successfully!")
